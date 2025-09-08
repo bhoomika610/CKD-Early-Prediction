@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-10 col-lg-9">
+    <div class="card shadow-lg p-4">
+      <h2 class="text-center mb-4">Chronic Kidney Disease Prediction</h2>
+
+      <form method="POST" action="/predict">
+
+        <!-- 1. General Info -->
+        <h5 class="text-primary">General Info</h5>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Age</label>
+            <input type="number" step="any" class="form-control" name="age" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Blood Pressure</label>
+            <input type="number" step="any" class="form-control" name="blood_pressure" required>
+          </div>
+        </div>
+
+        <!-- 2. Urine Test -->
+        <h5 class="text-primary">Urine Test</h5>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Specific Gravity</label>
+            <input type="number" step="any" class="form-control" name="specific_gravity" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Albumin</label>
+            <input type="number" step="any" class="form-control" name="albumin" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Sugar</label>
+            <input type="number" step="any" class="form-control" name="sugar" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Red Blood Cells (0=normal,1=abnormal)</label>
+            <input type="text" class="form-control" name="red_blood_cells" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Pus Cell (0=normal,1=abnormal)</label>
+            <input type="text" class="form-control" name="pus_cell" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Pus Cell Clumps (0=no,1=yes)</label>
+            <input type="text" class="form-control" name="pus_cell_clumps" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Bacteria (0=no,1=yes)</label>
+            <input type="text" class="form-control" name="bacteria" required>
+          </div>
+        </div>
+
+        <!-- 3. Blood Test -->
+        <h5 class="text-primary">Blood Test</h5>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Blood Glucose Random</label>
+            <input type="number" step="any" class="form-control" name="blood_glucose_random" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Blood Urea</label>
+            <input type="number" step="any" class="form-control" name="blood_urea" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Serum Creatinine</label>
+            <input type="number" step="any" class="form-control" name="serum_creatinine" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Sodium</label>
+            <input type="number" step="any" class="form-control" name="sodium" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Potassium</label>
+            <input type="number" step="any" class="form-control" name="potassium" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Hemoglobin</label>
+            <input type="number" step="any" class="form-control" name="hemoglobin" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Packed Cell Volume</label>
+            <input type="number" step="any" class="form-control" name="packed_cell_volume" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">White Blood Cell Count</label>
+            <input type="number" step="any" class="form-control" name="white_blood_cell_count" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Red Blood Cell Count</label>
+            <input type="number" step="any" class="form-control" name="red_blood_cell_count" required>
+          </div>
+        </div>
+
+        <!-- 4. Medical History -->
+        <h5 class="text-primary">Medical History</h5>
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label class="form-label">Hypertension (0=no,1=yes)</label>
+            <input type="text" class="form-control" name="hypertension" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Diabetes Mellitus (0=no,1=yes)</label>
+            <input type="text" class="form-control" name="diabetesmellitus" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Coronary Artery Disease (0=no,1=yes)</label>
+            <input type="text" class="form-control" name="coronary_artery_disease" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Appetite (0=good,1=poor)</label>
+            <input type="text" class="form-control" name="appetite" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Pedal Edema (0=no,1=yes)</label>
+            <input type="text" class="form-control" name="pedal_edema" required>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Anemia (0=no,1=yes)</label>
+            <input type="text" class="form-control" name="anemia" required>
+          </div>
+        </div>
+
+        <!-- 5. Model Choice -->
+        <div class="mb-3">
+          <label class="form-label">Choose Model</label>
+          <select class="form-select" name="model_choice">
+            <option value="ann">Artificial Neural Network (ANN)</option>
+            <option value="rf">Random Forest</option>
+          </select>
+        </div>
+
+        <div class="text-center">
+          <button type="submit" class="btn btn-primary px-4 py-2 mt-2">Predict</button>
+        </div>
+      </form>
+
+      {% if prediction_text %}
+      <div class="alert alert-info text-center mt-4 fw-bold">
+        {{ prediction_text }}
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
